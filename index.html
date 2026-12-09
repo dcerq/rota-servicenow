@@ -307,6 +307,85 @@
   .proximas li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rejunte); }
   .proximas li span { color: var(--tinta-2); font-size: 14px; white-space: nowrap; }
 
+  /* ---------- Shark Academy (Kanban estilo Trello) ---------- */
+  .shark-topo-bar { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .shark-tabs { display: inline-flex; background: var(--branco); border: 1px solid var(--rejunte-forte); border-radius: 9px; padding: 3px; gap: 3px; }
+  .shark-tab {
+    border: 0; background: transparent; color: var(--tinta-2);
+    font: 600 14px/1 var(--f-txt); padding: 7px 12px; border-radius: 6px; cursor: pointer;
+  }
+  .shark-tab:hover { background: var(--azulejo); color: var(--funda); }
+  .shark-tab.ativo { background: var(--funda); color: var(--branco); }
+  .shark-prog { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font: 600 15px/1.2 var(--f-cond); color: var(--funda); }
+  .shark-prog-bar { width: 120px; height: 9px; border-radius: 999px; background: var(--branco); border: 1px solid var(--rejunte-forte); overflow: hidden; }
+  .shark-prog-fill { height: 100%; background: var(--piscina); width: 0%; transition: width .2s; }
+  .shark-filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+  .shark-filtros input, .shark-filtros select {
+    font: inherit; font-size: 14px; color: var(--funda);
+    padding: 7px 10px; border: 1px solid var(--rejunte-forte); border-radius: 8px; background: var(--branco);
+  }
+  .shark-filtros input { flex: 1 1 200px; max-width: 280px; }
+  .shark-board { display: flex; align-items: flex-start; gap: 14px; overflow-x: auto; padding-bottom: 14px; }
+  .shark-col {
+    flex: 0 0 280px; width: 280px;
+    background: var(--branco); border: 1px solid var(--rejunte-forte); border-radius: 12px;
+    display: flex; flex-direction: column; max-height: 74vh;
+  }
+  .shark-col-cab {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 12px 12px 10px; border-bottom: 1px solid var(--rejunte);
+  }
+  .shark-col-titulo { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 17px/1.1 var(--f-cond); }
+  .shark-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .shark-col-n { font: 600 13px/1 var(--f-cond); color: var(--tinta-2); background: var(--azulejo); padding: 3px 8px; border-radius: 999px; }
+  .shark-cards { padding: 10px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 72px; transition: background .15s; }
+  .shark-cards.drag-over { background: var(--raia); border-radius: 0 0 11px 11px; }
+  .shark-card {
+    background: var(--azulejo); border: 1px solid var(--rejunte-forte); border-radius: 9px;
+    padding: 10px 10px 9px; cursor: pointer; transition: border-color .15s, background .15s, opacity .15s;
+  }
+  .shark-card:hover { background: var(--branco); border-color: var(--piscina); }
+  .shark-card.feito { background: #F7FDFE; opacity: .82; }
+  .shark-card.dragging { opacity: .4; }
+  .shark-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .shark-tag {
+    font: 600 11.5px/1 var(--f-cond); padding: 3px 7px; border-radius: 5px;
+    background: var(--raia); color: var(--piscina-texto);
+  }
+  .shark-tag.t-cert { background: var(--funda); color: var(--branco); }
+  .shark-tag.t-opc { background: #E9EFF2; color: var(--tinta-2); }
+  .shark-tag.t-sync { background: var(--boia-clara); color: #7C5200; border: 1px solid #EBCB85; }
+  .shark-card-linha { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; }
+  .shark-card-linha .chk { width: 20px; height: 20px; }
+  .shark-card-titulo { font: 600 14.5px/1.3 var(--f-txt); color: var(--funda); }
+  .shark-card.feito .shark-card-titulo { text-decoration: line-through; color: var(--tinta-2); }
+  .shark-num { font: 700 12px/1 var(--f-cond); color: var(--piscina-texto); margin-right: 4px; }
+  .shark-card-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; font-size: 12.5px; color: var(--tinta-2); }
+  .shark-card-pe a { font-weight: 600; text-decoration: none; }
+  .shark-card-pe a:hover { text-decoration: underline; }
+  .shark-status-pill { font: 600 11.5px/1 var(--f-cond); padding: 3px 7px; border-radius: 999px; background: var(--branco); border: 1px solid var(--rejunte-forte); }
+  .shark-status-pill[data-st="doing"] { background: var(--raia); border-color: var(--piscina); color: var(--piscina-texto); }
+  .shark-status-pill[data-st="review"] { background: var(--boia-clara); border-color: #EBCB85; color: #7C5200; }
+  .shark-status-pill[data-st="done"] { background: var(--piscina); border-color: var(--piscina); color: var(--branco); }
+
+  .shark-modal-bg {
+    position: fixed; inset: 0; z-index: 50; background: rgba(7, 59, 76, .52);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .shark-modal {
+    width: 100%; max-width: 520px; background: var(--branco); border: 1px solid var(--rejunte-forte);
+    border-radius: 14px; padding: 20px 22px; box-shadow: 0 16px 40px rgba(7, 59, 76, .28);
+  }
+  .shark-modal-cab { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 14px; }
+  .shark-modal h2 { margin: 2px 0 0; font: 700 22px/1.15 var(--f-cond); }
+  .shark-modal-step { font: 600 13px/1 var(--f-cond); color: var(--piscina-texto); }
+  .shark-modal .campo { display: grid; gap: 5px; margin-bottom: 12px; font-size: 14px; color: var(--tinta-2); }
+  .shark-modal select, .shark-modal textarea {
+    font: inherit; font-size: 14px; color: var(--funda);
+    padding: 8px 10px; border: 1px solid var(--rejunte-forte); border-radius: 8px; background: var(--branco); width: 100%;
+  }
+  .shark-modal-acoes { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
   footer { border-top: 1px solid var(--rejunte-forte); }
   .rodape-in { max-width: 1040px; margin: 0 auto; padding: 20px 28px 40px; display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; font-size: 14px; color: var(--tinta-2); }
   .rodape-in p { margin: 0; max-width: 64ch; }
@@ -328,8 +407,8 @@
       border-right: 0; border-top: 1px solid var(--rejunte-forte);
     }
     .marca, .lateral-grupo, .lateral-pe { display: none; }
-    .nav { grid-template-columns: repeat(4, 1fr); width: 100%; }
-    .nav a { flex-direction: column; justify-content: center; gap: 2px; padding: 8px 4px; font-size: 13px; text-align: center; }
+    .nav { grid-template-columns: repeat(5, 1fr); width: 100%; }
+    .nav a { flex-direction: column; justify-content: center; gap: 2px; padding: 8px 2px; font-size: 12px; text-align: center; }
     .nav-n { display: none; }
     body { padding-bottom: 72px; }
     .conteudo .topo-movel { display: flex; }
@@ -371,6 +450,7 @@
     <nav class="nav" aria-label="Páginas">
       <a href="#/inicio" data-pag="inicio">Início</a>
       <a href="#/rota" data-pag="rota">Rota <span class="nav-n" id="n-rota"></span></a>
+      <a href="#/shark" data-pag="shark">Shark Academy <span class="nav-n" id="n-shark"></span></a>
       <a href="#/laboratorios" data-pag="laboratorios">Laboratórios <span class="nav-n" id="n-labs"></span></a>
       <a href="#/certificados" data-pag="certificados">Certificados <span class="nav-n" id="n-cert"></span></a>
     </nav>
@@ -379,6 +459,7 @@
       <a href="https://learning.servicenow.com" target="_blank" rel="noopener">ServiceNow University</a>
       <a href="https://developer.servicenow.com" target="_blank" rel="noopener">Developer Portal (PDI)</a>
       <a href="https://www.credly.com/org/servicenow-new" target="_blank" rel="noopener">Badges no Credly</a>
+      <a href="https://padlet.com/sharkacademy/programa-de-capacitacao-turma-1-s025l4vw6geiqqox6dvn/wish/kxodWG5n1DwDQgP7" target="_blank" rel="noopener">Padlet Shark Academy</a>
     </div>
     <div class="lateral-pe">
       <p class="dona" id="dona"></p>
@@ -426,6 +507,12 @@
               <p>1 hora por dia, antes das 9h. Quando não der, à noite.</p>
               <p style="margin-top:10px" class="numero" id="semana"></p>
             </section>
+            <section class="bloco" aria-labelledby="t-mini-shark">
+              <div class="bloco-cab"><h2 id="t-mini-shark">Shark Academy</h2><a href="#/shark">Abrir</a></div>
+              <p class="numero" id="mini-shark"></p>
+              <div class="medidor" id="mini-shark-medidor" aria-hidden="true"></div>
+              <p style="margin-top:8px;font-size:14px;color:var(--tinta-2)" id="mini-shark-sub"></p>
+            </section>
             <section class="bloco" aria-labelledby="t-mini-labs">
               <div class="bloco-cab"><h2 id="t-mini-labs">Laboratórios</h2><a href="#/laboratorios">Abrir</a></div>
               <p class="numero" id="mini-labs"></p>
@@ -456,6 +543,45 @@
       </header>
       <div class="lados" aria-hidden="true"><span>Estudar</span><span>Credencial</span></div>
       <div class="rota" id="rota"></div>
+    </section>
+
+    <!-- ===== Shark Academy ===== -->
+    <section class="pagina" data-pagina="shark" aria-labelledby="t-shark" hidden>
+      <header class="faixa">
+        <div class="faixa-in">
+          <p class="data">Aoop Shark Academy · Programa de Capacitação — Turma 1</p>
+          <h1 id="t-shark">Shark Academy</h1>
+          <p class="sub">Quadro Kanban com os 23 cursos oficiais da trilha principal e complementar. As micro-certificações sincronizam direto com a Rota e Certificados.</p>
+          <div class="shark-topo-bar">
+            <div class="shark-tabs" role="tablist" aria-label="Organização do quadro">
+              <button class="shark-tab ativo" type="button" data-shark-view="status">Por Status</button>
+              <button class="shark-tab" type="button" data-shark-view="fase">Por Fase / Trilha</button>
+            </div>
+            <div class="shark-prog">
+              <span id="shark-prog-txt">0 de 23 concluídos</span>
+              <div class="shark-prog-bar" aria-hidden="true"><div class="shark-prog-fill" id="shark-prog-fill"></div></div>
+              <span id="shark-cert-txt">0/3 micro-certs</span>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="pagina-in" style="max-width:1280px">
+        <div class="shark-filtros">
+          <input type="search" id="shark-busca" placeholder="Buscar curso por nome ou número...">
+          <select id="shark-trilha" aria-label="Filtrar por trilha">
+            <option value="all">Todas as trilhas (01–23)</option>
+            <option value="principal">Trilha Principal (01–15)</option>
+            <option value="complementar">Trilha Complementar 1 (16–23)</option>
+          </select>
+          <select id="shark-tipo" aria-label="Filtrar por tipo">
+            <option value="all">Todos os tipos</option>
+            <option value="cert">Somente Micro-Certificações</option>
+            <option value="sync">Sincronizados com a Rota</option>
+            <option value="opcional">Opcional</option>
+          </select>
+        </div>
+        <div class="shark-board" id="shark-board"></div>
+      </div>
     </section>
 
     <!-- ===== Laboratórios ===== -->
@@ -511,6 +637,36 @@
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
 
+<div class="shark-modal-bg" id="shark-modal-bg" hidden>
+  <div class="shark-modal" role="dialog" aria-modal="true" aria-labelledby="shark-m-titulo">
+    <div class="shark-modal-cab">
+      <div>
+        <div class="shark-modal-step" id="shark-m-step"></div>
+        <h2 id="shark-m-titulo"></h2>
+      </div>
+      <button class="btn btn-peq" type="button" id="shark-m-fechar" aria-label="Fechar">Fechar</button>
+    </div>
+    <p id="shark-m-sync" style="margin:0 0 12px;font-size:14px;color:var(--piscina-texto)" hidden></p>
+    <label class="campo">
+      Status
+      <select id="shark-m-status">
+        <option value="todo">A Fazer</option>
+        <option value="doing">Em Andamento</option>
+        <option value="review">Revisão / Prova</option>
+        <option value="done">Concluído</option>
+      </select>
+    </label>
+    <label class="campo">
+      Anotações pessoais
+      <textarea id="shark-m-notas" rows="4" placeholder="Dúvidas, pontos-chave da PDI ou observações..."></textarea>
+    </label>
+    <div class="shark-modal-acoes">
+      <a class="btn btn-cheio" id="shark-m-link" href="#" target="_blank" rel="noopener">Abrir na ServiceNow University ↗</a>
+      <button class="btn so-edicao" type="button" id="shark-m-salvar">Salvar alterações</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 /* ==========================================================================
    EDITE AQUI: fases e itens da rota.
@@ -533,9 +689,17 @@ const FASES = [
         inicial: { done: true, at: '2026-07' } },
       { id: 'mc-welcome', lado: 'cred', tipo: 'Micro-credential', titulo: 'Welcome to ServiceNow', meta: 'gratuito, rápido',
         porque: 'Navegação na Next Experience e nas áreas principais da plataforma. Bom para começar a sequência.',
+        link: 'https://learning.servicenow.com/lxp/en/servicenow-ai-platform/micro-certification-welcome-to-servicenow-zurich?id=learning_course_prev&course_id=93d2c32497b47290e7b47b70f053afc4&s=1&ssa=3',
+        linkTexto: 'Abrir no ServiceNow University',
         credly: 'https://www.credly.com/org/servicenow-new/badge/micro-certification-welcome-to-servicenow' },
       { id: 'mc-flow', lado: 'cred', tipo: 'Micro-credential', titulo: 'Flow Designer', meta: 'gratuito',
-        porque: 'Você já usa no dia a dia. Fluxos de ciclo de vida de ativo e de CI são feitos aqui.' },
+        porque: 'Você já usa no dia a dia. Fluxos de ciclo de vida de ativo e de CI são feitos aqui.',
+        link: 'https://learning.servicenow.com/lxp/en/now-platform/flow-designer-micro-certification-assessment?id=learning_path_prev&path_id=dbbc12addbd67700760a7104399619d3&s=1&ssa=3',
+        linkTexto: 'Abrir no ServiceNow University' },
+      { id: 'mc-aes', lado: 'cred', tipo: 'Micro-credential', titulo: 'Introduction to App Engine Studio', meta: 'Shark Academy, gratuito',
+        porque: 'Micro-certificação da trilha Shark Academy (Aoop): criação de aplicações e automações no App Engine Studio.',
+        link: 'https://learning.servicenow.com/lxp/en/app-engine/micro-certification-citizen-developer-application-creator?id=learning_content_prev&course_id=3431acce1bce30108c5c9713b24bcb54&s=1&ssa=5',
+        linkTexto: 'Abrir no ServiceNow University' },
       { id: 'mc-pa', lado: 'cred', tipo: 'Micro-credential', titulo: 'Platform Analytics (simulador)', meta: 'gratuito',
         porque: 'Dashboards de saúde da CMDB e de ativos aparecem em quase todo projeto.' },
     ],
@@ -760,7 +924,55 @@ const CHAVE_PDI = 'rota-servicenow-pdi';
 const DOC_ROTA = 'principal';           /* roadmaps/principal: progresso público */
 const CAMINHO_API = '/api/1682697/rota_labs/status';  /* padrão da dev196598; o instalador mostra o caminho de outra PDI */
 const VERSAO_FIREBASE = '13.4.0';
-const PAGINAS = ['inicio', 'rota', 'laboratorios', 'certificados'];
+const PAGINAS = ['inicio', 'rota', 'shark', 'laboratorios', 'certificados'];
+
+/* ==========================================================================
+   Shark Academy (Turma 1 — Aoop): 23 cursos oficiais com links do Padlet.
+   rotaId sincroniza bidirecionalmente com os itens da Fase 1 e Certificados.
+   ========================================================================== */
+const SHARK_STATUS_COLS = [
+  { id: 'todo', titulo: 'A Fazer', cor: '#4596AD' },
+  { id: 'doing', titulo: 'Em Andamento', cor: '#0B93B8' },
+  { id: 'review', titulo: 'Revisão / Prova', cor: '#F4B942' },
+  { id: 'done', titulo: 'Concluído', cor: '#073B4C' },
+];
+const SHARK_FASE_COLS = [
+  { id: 'fundamentos', titulo: '1. Fundamentos', cor: '#8F3F65' },
+  { id: 'flow', titulo: '2. Flow Designer', cor: '#0B93B8' },
+  { id: 'appengine', titulo: '3. App Engine', cor: '#0E8A6A' },
+  { id: 'scripting', titulo: '4. Scripting & Integrações', cor: '#D97706' },
+  { id: 'complementar', titulo: '5. Trilha Complementar 1', cor: '#5B4BB7' },
+];
+const SHARK_STATUS_ROTULO = { todo: 'A Fazer', doing: 'Em Andamento', review: 'Revisão / Prova', done: 'Concluído' };
+const SHARK_FASE_ROTULO = Object.fromEntries(SHARK_FASE_COLS.map(c => [c.id, c.titulo.replace(/^\d+\.\s*/, '')]));
+
+const SHARK_CURSOS = [
+  { id: 'shark-01', step: 1, titulo: 'Welcome to ServiceNow', fase: 'fundamentos', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/now-platform/welcome-to-servicenow?id=learning_course_prev&course_id=386f3cf847b36a90c00af235126d430c&s=1&ssa=3' },
+  { id: 'shark-02', step: 2, titulo: 'Micro-Certification: Welcome to ServiceNow', fase: 'fundamentos', trilha: 'principal', cert: true, rotaId: 'mc-welcome', url: 'https://learning.servicenow.com/lxp/en/servicenow-ai-platform/micro-certification-welcome-to-servicenow-zurich?id=learning_course_prev&course_id=93d2c32497b47290e7b47b70f053afc4&s=1&ssa=3' },
+  { id: 'shark-03', step: 3, titulo: 'Introduction to flows', fase: 'flow', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/now-platform/flow-designer-introduction?id=learning_course_prev&course_id=bccc481e93a776d056aeb94c5cba106d&s=1&ssa=3' },
+  { id: 'shark-04', step: 4, titulo: 'Flow Fundamentals', fase: 'flow', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/now-platform/flow-designer-fundamentals?id=learning_path_prev&path_id=193b8e6c87acf450ed3b74c9cebb3554&s=1&ssa=3' },
+  { id: 'shark-05', step: 5, titulo: 'The Flow Logic Series', fase: 'flow', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/now-platform/the-flow-logic-series?id=learning_path_prev&path_id=ef033e16973b9654f6913ce0f053aff1&s=1&ssa=3' },
+  { id: 'shark-06', step: 6, titulo: 'Flow Error Handling (opcional)', fase: 'flow', trilha: 'principal', opcional: true, url: 'https://learning.servicenow.com/lxp/en/now-platform/flow-designer-error-handling?id=learning_course_prev&course_id=28112e1487b79a1852417445dabb35cd' },
+  { id: 'shark-07', step: 7, titulo: 'Micro-Certification: Flow Fundamentals', fase: 'flow', trilha: 'principal', cert: true, rotaId: 'mc-flow', url: 'https://learning.servicenow.com/lxp/en/now-platform/flow-designer-micro-certification-assessment?id=learning_path_prev&path_id=dbbc12addbd67700760a7104399619d3&s=1&ssa=3' },
+  { id: 'shark-08', step: 8, titulo: 'What is ServiceNow App Engine?', fase: 'appengine', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/what-is-servicenow-app-engine?id=learning_course_prev&course_id=a45b28b847c23e9419dfe23c326d43a8&s=1&ssa=3' },
+  { id: 'shark-09', step: 9, titulo: 'Introduction to App Engine Studio for Developers', fase: 'appengine', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/app-engine/introduction-to-app-engine-studio-for-developers?id=learning_course_prev&course_id=ceb3c146539b32d8c2245a01a0490e3f&s=1&ssa=3' },
+  { id: 'shark-10', step: 10, titulo: 'Micro-Certification: Introduction to App Engine Studio', fase: 'appengine', trilha: 'principal', cert: true, rotaId: 'mc-aes', url: 'https://learning.servicenow.com/lxp/en/app-engine/micro-certification-citizen-developer-application-creator?id=learning_content_prev&course_id=3431acce1bce30108c5c9713b24bcb54&s=1&ssa=5' },
+  { id: 'shark-11', step: 11, titulo: 'Learning JavaScript on the Now Platform', fase: 'scripting', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/now-platform/learning-javascript-on-the-now-platform?id=learning_course_prev&course_id=8cdb2ad5975de9505b0b7ec11153af34&s=1&ssa=3' },
+  { id: 'shark-12', step: 12, titulo: 'Introduction to Scripting in ServiceNow', fase: 'scripting', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en?id=learning_course_prev&course_id=4e2bcc3a93ebb9105402393d6cba102c&s=1&ssa=3' },
+  { id: 'shark-13', step: 13, titulo: 'Scripting in ServiceNow Fundamentals', fase: 'scripting', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/now-platform/scripting-in-servicenow-fundamentals-on-demand-washington?id=learning_course_prev&course_id=f516e07297c6cf104b7176021153af89&s=1&ssa=3' },
+  { id: 'shark-14', step: 14, titulo: 'Scripting a UI Action', fase: 'scripting', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en/now-platform/scripting-a-ui-action?id=learning_course_prev&course_id=4d9b1d528752c350a3bc40c5cebb3591&s=1&ssa=3' },
+  { id: 'shark-15', step: 15, titulo: 'Get Started with Integrations', fase: 'scripting', trilha: 'principal', url: 'https://learning.servicenow.com/lxp/en?id=learning_course_prev&course_id=e2427ad91b2105506c9733bc1d4bcb9d&s=1&ssa=3' },
+  { id: 'shark-16', step: 16, titulo: 'Server-Side Scripting Overview', fase: 'complementar', trilha: 'complementar', subtag: 'Scripting', url: 'https://learning.servicenow.com/lxp/en/servicenow-ai-platform/server-side-scripting-overview?id=learning_course_prev&course_id=06174b5947b24754ac2f89c2e36d438c&s=1&ssa=3' },
+  { id: 'shark-17', step: 17, titulo: 'Scripting in ServiceNow Primer', fase: 'complementar', trilha: 'complementar', subtag: 'Scripting', url: 'https://learning.servicenow.com/lxp/en?id=learning_course_prev&course_id=287d814a93b89a90fb94b4886cba101e' },
+  { id: 'shark-18', step: 18, titulo: 'Table Administration and Security Overview', fase: 'complementar', trilha: 'complementar', subtag: 'Segurança & ACL', url: 'https://learning.servicenow.com/lxp/en?id=learning_course_prev&course_id=0325221093580a543cc0322d6cba1013' },
+  { id: 'shark-19', step: 19, titulo: 'Super Access Control World: ACL Basics', fase: 'complementar', trilha: 'complementar', subtag: 'Segurança & ACL', url: 'https://learning.servicenow.com/lxp/en/now-platform/super-access-control-world-acl-basics?id=learning_course_prev&course_id=afb281609716ce94a916b4be2153afba&s=1&ssa=3' },
+  { id: 'shark-20', step: 20, titulo: 'Introduction to Access Controls (Australia)', fase: 'complementar', trilha: 'complementar', subtag: 'Segurança & ACL', url: 'https://learning.servicenow.com/lxp/en/servicenow-ai-platform/introduction-to-access-controls-australia?id=learning_course_prev&course_id=e9bd4b6197e34b985b0b7ec11153af72&s=1&ssa=3' },
+  { id: 'shark-21', step: 21, titulo: 'Flow Administration (Australia)', fase: 'complementar', trilha: 'complementar', subtag: 'Flow Avançado', url: 'https://learning.servicenow.com/lxp/en/servicenow-ai-platform/flow-administration-australia?id=learning_course_prev&course_id=92f3261e9717cf5cadf832471153afde' },
+  { id: 'shark-22', step: 22, titulo: 'Flow Designer: Create Subflows and Actions', fase: 'complementar', trilha: 'complementar', subtag: 'Flow Avançado', url: 'https://learning.servicenow.com/lxp/en/now-platform/flow-designer-create-subflows-and-actions-washington?id=learning_course_prev&course_id=9e30673c8390a2500593bcffeeaad322&s=1&ssa=3' },
+  { id: 'shark-23', step: 23, titulo: 'Create an Action', fase: 'complementar', trilha: 'complementar', subtag: 'Flow Avançado', url: 'https://learning.servicenow.com/lxp/en/now-platform/create-an-action-yokohama?id=learning_course_prev&course_id=fa8d7bb587335ad8e6ba74c7dabb3585&s=1&ssa=3' },
+];
+const SHARK_POR_ID = Object.fromEntries(SHARK_CURSOS.map(c => [c.id, c]));
+const SHARK_POR_ROTA = Object.fromEntries(SHARK_CURSOS.filter(c => c.rotaId).map(c => [c.rotaId, c]));
 
 /* ---------- configuração (firebase-config.js é opcional) ---------- */
 let cfg = { dona: 'Daiane Cerqueira', apelido: 'Daia', firebase: null };
@@ -795,9 +1007,13 @@ const salvo = lerLocal();
 const estado = {
   itens: { ...itensIniciais(), ...((salvo && salvo.itens) || {}) },
   labs: (salvo && salvo.labs) || {},
+  shark: (salvo && salvo.shark) || {},
   pdi: (salvo && salvo.pdi) || {},
   log: (salvo && Array.isArray(salvo.log)) ? salvo.log : [],
 };
+let sharkView = 'status';
+let sharkDragId = null;
+let sharkModalId = null;
 let pdiUrl = lerPdiLocal();
 let verificando = false;
 
@@ -830,6 +1046,14 @@ function fmtDataHora(iso) {
 function diasDesde(iso) { return iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 864e5) : Infinity; }
 function feito(id) { return !!(estado.itens[id] && estado.itens[id].done); }
 function labFeito(id) { return !!(estado.labs[id] && estado.labs[id].done); }
+function sharkStatus(id) {
+  const c = SHARK_POR_ID[id];
+  const s = (estado.shark[id] && estado.shark[id].status) || 'todo';
+  if (c && c.rotaId && feito(c.rotaId)) return 'done';
+  if (c && c.rotaId && !feito(c.rotaId) && s === 'done') return 'todo';
+  return s;
+}
+function sharkFeito(id) { return sharkStatus(id) === 'done'; }
 function podeEditar() { return modo === 'local' || modo === 'dona'; }
 function proximoItem() { return TODOS.find(i => i.tipo !== 'Suite' && !feito(i.id)); }
 function proximoLab() { return LABS.find(l => !labFeito(l.id)); }
@@ -1027,20 +1251,23 @@ function atualizar() {
   const totalItens = TODOS.length;
   const nItens = TODOS.filter(i => feito(i.id)).length;
   const nLabs = LABS.filter(l => labFeito(l.id)).length;
+  const nShark = SHARK_CURSOS.filter(c => sharkFeito(c.id)).length;
   const credsFeitas = CREDS.filter(i => feito(i.id));
   $('#n-rota').textContent = `${nItens}/${totalItens}`;
+  $('#n-shark').textContent = `${nShark}/${SHARK_CURSOS.length}`;
   $('#n-labs').textContent = `${nLabs}/${LABS.length}`;
   $('#n-cert').textContent = String(credsFeitas.length);
   $('#contagem').innerHTML = `<strong>${nItens}</strong> de ${totalItens} concluídos na rota`;
 
-  desenharInicio(prox, proxLab, editar, nLabs, credsFeitas);
+  desenharInicio(prox, proxLab, editar, nLabs, nShark, credsFeitas);
+  desenharShark(editar);
   desenharPdi(editar);
   desenharCertificados(credsFeitas);
   desenharHistorico();
   desenharSync();
 }
 
-function desenharInicio(prox, proxLab, editar, nLabs, credsFeitas) {
+function desenharInicio(prox, proxLab, editar, nLabs, nShark, credsFeitas) {
   const hora = +new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hour12: false });
   const saudacao = hora < 12 ? 'Bom dia' : (hora < 18 ? 'Boa tarde' : 'Boa noite');
   $('#hoje').textContent = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase());
@@ -1093,6 +1320,14 @@ function desenharInicio(prox, proxLab, editar, nLabs, credsFeitas) {
   const semana = estado.log.filter(ev => ev.acao === 'concluiu' && diasDesde(ev.em) < 7).length;
   $('#semana').innerHTML = `${semana} <small>${semana === 1 ? 'conclusão' : 'conclusões'} nos últimos 7 dias</small>`;
 
+  /* Shark Academy */
+  $('#mini-shark').innerHTML = `${nShark} <small>de ${SHARK_CURSOS.length} concluídos</small>`;
+  const medShark = $('#mini-shark-medidor');
+  medShark.innerHTML = '';
+  SHARK_CURSOS.forEach(c => medShark.append(el('span', { class: sharkFeito(c.id) ? 'cheio' : '' })));
+  const sharkCertsFeitas = SHARK_CURSOS.filter(c => c.cert && sharkFeito(c.id)).length;
+  $('#mini-shark-sub').textContent = `Turma 1 · ${sharkCertsFeitas} de 3 micro-certificações concluídas.`;
+
   /* Laboratórios */
   $('#mini-labs').innerHTML = `${nLabs} <small>de ${LABS.length} feitos</small>`;
   const med = $('#mini-labs-medidor');
@@ -1106,6 +1341,167 @@ function desenharInicio(prox, proxLab, editar, nLabs, credsFeitas) {
   $('#mini-cert').innerHTML = `${credsFeitas.length} <small>${credsFeitas.length === 1 ? 'credencial' : 'credenciais'}</small>`;
   const ult = credsFeitas.slice().sort((a, b) => String((estado.itens[b.id] || {}).at || '').localeCompare(String((estado.itens[a.id] || {}).at || '')))[0];
   $('#mini-cert-ult').textContent = ult ? `Mais recente: ${ult.titulo}` : '';
+}
+
+function desenharShark(editar) {
+  const board = $('#shark-board');
+  if (!board) return;
+  const busca = ($('#shark-busca').value || '').trim().toLowerCase();
+  const trilha = $('#shark-trilha').value;
+  const tipo = $('#shark-tipo').value;
+
+  const total = SHARK_CURSOS.length;
+  const feitos = SHARK_CURSOS.filter(c => sharkFeito(c.id)).length;
+  const pct = total ? Math.round((feitos / total) * 100) : 0;
+  const certs = SHARK_CURSOS.filter(c => c.cert);
+  const certsFeitas = certs.filter(c => sharkFeito(c.id)).length;
+  $('#shark-prog-txt').textContent = `${feitos} de ${total} concluídos (${pct}%)`;
+  $('#shark-prog-fill').style.width = `${pct}%`;
+  $('#shark-cert-txt').textContent = `${certsFeitas}/${certs.length} micro-certs`;
+
+  document.querySelectorAll('[data-shark-view]').forEach(b => {
+    b.classList.toggle('ativo', b.dataset.sharkView === sharkView);
+  });
+
+  const filtrados = SHARK_CURSOS.filter(c => {
+    if (busca && !c.titulo.toLowerCase().includes(busca) && !String(c.step).padStart(2, '0').includes(busca) && !(c.subtag || '').toLowerCase().includes(busca)) return false;
+    if (trilha !== 'all' && c.trilha !== trilha) return false;
+    if (tipo === 'cert' && !c.cert) return false;
+    if (tipo === 'sync' && !c.rotaId) return false;
+    if (tipo === 'opcional' && !c.opcional) return false;
+    return true;
+  });
+
+  const cols = sharkView === 'status' ? SHARK_STATUS_COLS : SHARK_FASE_COLS;
+  board.innerHTML = '';
+
+  cols.forEach(col => {
+    const itensCol = filtrados.filter(c => (sharkView === 'status' ? sharkStatus(c.id) === col.id : c.fase === col.id));
+    const cardsBox = el('div', { class: 'shark-cards', 'data-col': col.id });
+
+    if (editar && sharkView === 'status') {
+      cardsBox.addEventListener('dragover', e => { e.preventDefault(); cardsBox.classList.add('drag-over'); });
+      cardsBox.addEventListener('dragleave', () => cardsBox.classList.remove('drag-over'));
+      cardsBox.addEventListener('drop', e => {
+        e.preventDefault();
+        cardsBox.classList.remove('drag-over');
+        if (sharkDragId) salvarSharkCard(sharkDragId, { status: col.id });
+      });
+    }
+
+    itensCol.forEach(c => {
+      const st = sharkStatus(c.id);
+      const ok = st === 'done';
+      const d = estado.shark[c.id] || {};
+      const card = el('article', { class: `shark-card${ok ? ' feito' : ''}`, 'data-shark-id': c.id, draggable: editar && sharkView === 'status' ? 'true' : 'false' });
+
+      if (editar && sharkView === 'status') {
+        card.addEventListener('dragstart', () => { sharkDragId = c.id; card.classList.add('dragging'); });
+        card.addEventListener('dragend', () => { sharkDragId = null; card.classList.remove('dragging'); });
+      }
+
+      const tags = el('div', { class: 'shark-tags' });
+      if (sharkView === 'status') tags.append(el('span', { class: 'shark-tag', text: SHARK_FASE_ROTULO[c.fase] || c.fase }));
+      if (c.subtag) tags.append(el('span', { class: 'shark-tag', text: c.subtag }));
+      if (c.cert) tags.append(el('span', { class: 'shark-tag t-cert', text: 'Micro-Certificação' }));
+      if (c.opcional) tags.append(el('span', { class: 'shark-tag t-opc', text: 'Opcional' }));
+      if (c.rotaId) tags.append(el('span', { class: 'shark-tag t-sync', text: 'Sincronizado com Rota' }));
+
+      const cb = el('input', { type: 'checkbox', class: 'chk chk-shark', 'data-shark-id': c.id, checked: ok, disabled: !editar, 'aria-label': `Marcar ${c.titulo} como concluído` });
+      cb.addEventListener('click', e => e.stopPropagation());
+      cb.addEventListener('change', () => salvarSharkCard(c.id, { status: cb.checked ? 'done' : 'todo' }));
+
+      const titulo = el('div', { class: 'shark-card-titulo' },
+        el('span', { class: 'shark-num', text: `#${String(c.step).padStart(2, '0')}` }),
+        c.titulo,
+      );
+
+      const pe = el('div', { class: 'shark-card-pe' });
+      if (sharkView === 'fase') pe.append(el('span', { class: 'shark-status-pill', 'data-st': st, text: SHARK_STATUS_ROTULO[st] }));
+      if (d.notes && d.notes.trim()) pe.append(el('span', { text: '📝 Nota' }));
+      const link = el('a', { href: c.url, target: '_blank', rel: 'noopener', text: 'Abrir curso ↗' });
+      link.addEventListener('click', e => e.stopPropagation());
+      pe.append(link);
+
+      card.append(tags, el('div', { class: 'shark-card-linha' }, cb, titulo), pe);
+      card.addEventListener('click', () => abrirSharkModal(c.id));
+      cardsBox.append(card);
+    });
+
+    board.append(el('section', { class: 'shark-col' },
+      el('header', { class: 'shark-col-cab' },
+        el('h2', { class: 'shark-col-titulo' }, el('span', { class: 'shark-dot', style: `background:${col.cor}` }), col.titulo),
+        el('span', { class: 'shark-col-n', text: String(itensCol.length) }),
+      ),
+      cardsBox,
+    ));
+  });
+}
+
+function abrirSharkModal(id) {
+  const c = SHARK_POR_ID[id];
+  if (!c) return;
+  sharkModalId = id;
+  const st = sharkStatus(id);
+  const d = estado.shark[id] || {};
+  const editar = podeEditar();
+
+  $('#shark-m-step').textContent = `Etapa #${String(c.step).padStart(2, '0')} · ${c.trilha === 'complementar' ? 'Trilha Complementar 1' : 'Trilha Principal'} · ${SHARK_FASE_ROTULO[c.fase]}`;
+  $('#shark-m-titulo').textContent = c.titulo;
+  const syncEl = $('#shark-m-sync');
+  if (c.rotaId && POR_ID[c.rotaId]) {
+    syncEl.textContent = `Sincronizado automaticamente com "${POR_ID[c.rotaId].titulo}" na Rota e na aba Certificados.`;
+    syncEl.hidden = false;
+  } else {
+    syncEl.hidden = true;
+  }
+  $('#shark-m-status').value = st;
+  $('#shark-m-status').disabled = !editar;
+  $('#shark-m-notas').value = d.notes || '';
+  $('#shark-m-notas').disabled = !editar;
+  $('#shark-m-link').href = c.url;
+  $('#shark-modal-bg').hidden = false;
+}
+
+function fecharSharkModal() {
+  $('#shark-modal-bg').hidden = true;
+  sharkModalId = null;
+}
+
+async function salvarSharkCard(id, patch) {
+  if (!podeEditar()) return;
+  const c = SHARK_POR_ID[id];
+  if (!c) return;
+  const ant = estado.shark[id] || {};
+  const stAnt = sharkStatus(id);
+  const novoStatus = patch.status !== undefined ? patch.status : stAnt;
+  const novasNotas = patch.notes !== undefined ? patch.notes : (ant.notes || '');
+  const virouFeito = novoStatus === 'done' && stAnt !== 'done';
+  const desmarcou = novoStatus !== 'done' && stAnt === 'done';
+
+  const novoShark = {
+    status: novoStatus,
+    at: novoStatus === 'done' ? (ant.at || hoje()) : null,
+    notes: novasNotas,
+  };
+  estado.shark[id] = novoShark;
+
+  const pacote = { shark: { [id]: novoShark } };
+  if (c.rotaId && POR_ID[c.rotaId] && (virouFeito || desmarcou)) {
+    const antItem = estado.itens[c.rotaId] || {};
+    const novoItem = { ...antItem, done: novoStatus === 'done', at: novoStatus === 'done' ? (antItem.done && antItem.at ? antItem.at : hoje()) : null };
+    estado.itens[c.rotaId] = novoItem;
+    pacote.itens = { [c.rotaId]: novoItem };
+  }
+
+  let ev = null;
+  if (virouFeito) ev = evento('concluiu', `Shark: ${c.titulo}`, id);
+  else if (desmarcou) ev = evento('desmarcou', `Shark: ${c.titulo}`, id);
+  if (ev) registrarLocal(ev);
+
+  gravarLocal();
+  atualizar();
+  if (modo === 'dona') await salvarNuvem(pacote, ev);
 }
 
 function desenharPdi(editar) {
@@ -1211,7 +1607,7 @@ function mostrarPagina(rolar = true) {
   document.querySelectorAll('.nav a').forEach(a => {
     if (a.dataset.pag === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  const nomes = { inicio: 'Início', rota: 'Rota', laboratorios: 'Laboratórios', certificados: 'Certificados' };
+  const nomes = { inicio: 'Início', rota: 'Rota', shark: 'Shark Academy', laboratorios: 'Laboratórios', certificados: 'Certificados' };
   document.title = `${nomes[p]}: Rota ServiceNow`;
   if (rolar) window.scrollTo(0, 0);
 }
@@ -1230,11 +1626,19 @@ async function alternar(id, marcado) {
   const ant = estado.itens[id] || {};
   const novo = { ...ant, done: marcado, at: marcado ? (ant.done && ant.at ? ant.at : hoje()) : null };
   estado.itens[id] = novo;
+  const pacote = { itens: { [id]: novo } };
+  const sh = SHARK_POR_ROTA[id];
+  if (sh) {
+    const antSh = estado.shark[sh.id] || {};
+    const novoSh = { ...antSh, status: marcado ? 'done' : 'todo', at: marcado ? (antSh.at || hoje()) : null, notes: antSh.notes || '' };
+    estado.shark[sh.id] = novoSh;
+    pacote.shark = { [sh.id]: novoSh };
+  }
   const ev = evento(marcado ? 'concluiu' : 'desmarcou', POR_ID[id].titulo, id);
   registrarLocal(ev);
   gravarLocal();
   atualizar();
-  if (modo === 'dona') await salvarNuvem({ itens: { [id]: novo } }, ev);
+  if (modo === 'dona') await salvarNuvem(pacote, ev);
 }
 
 async function alternarLab(id, marcado) {
@@ -1254,11 +1658,19 @@ async function definirData(id, valor) {
   const virouFeito = !feito(id);
   const novo = { ...(estado.itens[id] || {}), at: valor, done: true };
   estado.itens[id] = novo;
+  const pacote = { itens: { [id]: novo } };
+  const sh = SHARK_POR_ROTA[id];
+  if (sh) {
+    const antSh = estado.shark[sh.id] || {};
+    const novoSh = { ...antSh, status: 'done', at: valor, notes: antSh.notes || '' };
+    estado.shark[sh.id] = novoSh;
+    pacote.shark = { [sh.id]: novoSh };
+  }
   const ev = virouFeito ? evento('concluiu', POR_ID[id].titulo, id) : null;
   if (ev) registrarLocal(ev);
   gravarLocal();
   atualizar();
-  if (modo === 'dona') await salvarNuvem({ itens: { [id]: novo } }, ev);
+  if (modo === 'dona') await salvarNuvem(pacote, ev);
 }
 
 async function definirBadge(input) {
@@ -1365,7 +1777,7 @@ function irPara(id) {
 }
 
 function baixarBackup() {
-  const dados = { geradoEm: new Date().toISOString(), itens: estado.itens, labs: estado.labs, pdi: estado.pdi, historico: estado.log };
+  const dados = { geradoEm: new Date().toISOString(), itens: estado.itens, labs: estado.labs, shark: estado.shark, pdi: estado.pdi, historico: estado.log };
   const url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
   const a = el('a', { href: url, download: `rota-servicenow-${hoje()}.json` });
   document.body.append(a);
@@ -1409,6 +1821,7 @@ function ligarDocumento() {
       const d = snap.data();
       estado.itens = { ...itensIniciais(), ...(d.itens || {}) };
       estado.labs = d.labs || {};
+      estado.shark = d.shark || {};
       estado.pdi = { ...(d.pdi || {}), erro: estado.pdi.erro || null };
       gravarLocal();
     }
@@ -1430,9 +1843,10 @@ async function criarRota() {
   const local = lerLocal();
   const itens = { ...itensIniciais(), ...((local && local.itens) || {}) };
   const labs = (local && local.labs) || {};
+  const shark = (local && local.shark) || {};
   const pdi = (local && local.pdi) || {};
   delete pdi.erro;
-  await setDoc(fb.docRef, { donaUid: usuario.uid, itens, labs, pdi, criadoEm: serverTimestamp(), atualizadoEm: serverTimestamp() });
+  await setDoc(fb.docRef, { donaUid: usuario.uid, itens, labs, shark, pdi, criadoEm: serverTimestamp(), atualizadoEm: serverTimestamp() });
   await addDoc(fb.histRef, { item: '-', titulo: '', acao: 'importou', em: serverTimestamp() });
 }
 
@@ -1487,11 +1901,32 @@ async function iniciarNuvem() {
 /* ---------- eventos ---------- */
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.classList.contains('chk-shark')) return;
   if (t.classList.contains('chk-lab')) alternarLab(t.dataset.id, t.checked);
   else if (t.classList.contains('chk')) alternar(t.dataset.id, t.checked);
   else if (t.classList.contains('in-data')) definirData(t.dataset.id, t.value);
   else if (t.classList.contains('in-badge')) definirBadge(t);
 });
+
+/* eventos da aba Shark Academy */
+['#shark-busca', '#shark-trilha', '#shark-tipo'].forEach(sel => {
+  $(sel).addEventListener('input', () => desenharShark(podeEditar()));
+  $(sel).addEventListener('change', () => desenharShark(podeEditar()));
+});
+document.querySelectorAll('[data-shark-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    sharkView = btn.dataset.sharkView;
+    desenharShark(podeEditar());
+  });
+});
+$('#shark-m-fechar').addEventListener('click', fecharSharkModal);
+$('#shark-modal-bg').addEventListener('click', e => { if (e.target.id === 'shark-modal-bg') fecharSharkModal(); });
+$('#shark-m-salvar').addEventListener('click', async () => {
+  if (!sharkModalId) return;
+  await salvarSharkCard(sharkModalId, { status: $('#shark-m-status').value, notes: $('#shark-m-notas').value });
+  fecharSharkModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#shark-modal-bg').hidden) fecharSharkModal(); });
 
 $('#pdi-form').addEventListener('submit', e => { e.preventDefault(); salvarPdi($('#pdi-url').value); });
 
