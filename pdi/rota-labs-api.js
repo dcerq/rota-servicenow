@@ -80,9 +80,18 @@
     r['lab-discovery'] = !!agenda && existe('discovery_status', [['dscheduler', '=', agenda], ['state', '=', 'Completed']]);
     r['lab-ci-descoberto'] = !!agenda && existe('discovery_device_history', [['status.dscheduler', '=', agenda], ['cmdb_ci', 'PREENCHIDO']]);
 
+    // Fase 5 / AIOps & Fluxos auditados
+    r['lab-flow-exec'] = existe('sys_flow_context', [['name', 'STARTSWITH', 'Rota -'], ['state', '=', 'COMPLETE']]);
+    r['lab-acl-segura'] = temClasse && (
+        existe('sys_security_acl', [['name', '=', CLASSE], ['operation', '=', 'write'], ['active', '=', true]]) ||
+        existe('sys_security_acl', [['name', '=', CLASSE], ['operation', '=', 'delete'], ['active', '=', true]])
+    );
+    r['lab-evento-aiops'] = existe('em_match_rule', [['name', 'STARTSWITH', 'Rota -'], ['active', '=', true]]) ||
+        existe('sys_hub_flow', [['name', '=', 'Rota - Triagem AIOps'], ['active', '=', true]]);
+
     response.setStatus(200);
     response.setBody({
-        versao: 1,
+        versao: 2,
         instancia: gs.getProperty('instance_name'),
         verificadoEm: new GlideDateTime().getValue(),
         labs: r

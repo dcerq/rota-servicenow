@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rota ServiceNow: ITAM, ITOM e CMDB</title>
-<meta name="description" content="Rota de estudos ServiceNow com foco em ITAM, ITOM e CMDB: checklist, laboratórios na PDI e certificados.">
+<title>NowLab · ServiceNow Architecture &amp; AIOps</title>
+<meta name="description" content="NowLab de Daiane Cerqueira: arquitetura ServiceNow, infraestrutura autônoma (ITOM/AIOps), fluxos com IA, certificações e laboratórios verificados na PDI.">
 <meta name="theme-color" content="#F2FAFC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='%23fff' stroke='%23B9DCE6' stroke-width='2'/%3E%3Crect x='13' y='6' width='6' height='20' rx='3' fill='%230B93B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -307,6 +307,55 @@
   .proximas li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rejunte); }
   .proximas li span { color: var(--tinta-2); font-size: 14px; white-space: nowrap; }
 
+  /* ---------- Portfólio & Radar de Pilares ---------- */
+  .pilares-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .pilar-card { background: var(--branco); border: 1px solid var(--rejunte-forte); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; }
+  .pilar-tag { font: 700 12px/1 var(--f-cond); text-transform: uppercase; letter-spacing: .04em; color: var(--piscina-texto); }
+  .pilar-card h3 { margin: 0; font: 700 19px/1.15 var(--f-cond); }
+  .pilar-pct { font: 700 26px/1 var(--f-cond); color: var(--funda); }
+  .pilar-pct small { font: 500 14px/1 var(--f-cond); color: var(--tinta-2); }
+  .pilar-bar { height: 7px; border-radius: 999px; background: var(--raia); overflow: hidden; }
+  .pilar-bar span { display: block; height: 100%; background: var(--piscina); transition: width .25s; }
+  .pilar-sub { font-size: 13.5px; color: var(--tinta-2); margin: 0; }
+
+  .port-sec { margin-top: 32px; }
+  .port-sec:first-child { margin-top: 0; }
+  .port-sec-cab { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; }
+  .port-sec-cab h2 { margin: 0; font: 700 26px/1.1 var(--f-cond); }
+  .port-sec-cab p { margin: 0; font-size: 14.5px; color: var(--tinta-2); }
+
+  .micro-faixa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .micro-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--branco); border: 1px solid var(--rejunte-forte); border-radius: 999px;
+    padding: 6px 12px; font-size: 14px; color: var(--funda);
+  }
+  .micro-pill strong { font-weight: 600; }
+  .micro-pill span { font-size: 12.5px; color: var(--tinta-2); }
+  .micro-pill a { font-size: 13px; font-weight: 600; }
+
+  .cases-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .case-card {
+    background: var(--branco); border: 1px solid var(--rejunte-forte); border-radius: 12px;
+    padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .case-card.verificado { border-color: var(--piscina); background: #F9FEFF; }
+  .case-topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .case-pilar { font: 700 12px/1 var(--f-cond); text-transform: uppercase; letter-spacing: .04em; padding: 4px 8px; border-radius: 999px; background: var(--raia); color: var(--piscina-texto); }
+  .case-selo { font: 600 12.5px/1 var(--f-cond); padding: 4px 9px; border-radius: 999px; background: var(--azulejo); color: var(--tinta-2); border: 1px solid var(--rejunte-forte); }
+  .case-selo.ok { background: var(--piscina); color: var(--branco); border-color: var(--piscina); }
+  .case-card h3 { margin: 0; font: 700 20px/1.2 var(--f-cond); }
+  .case-desc { margin: 0; font-size: 14.5px; color: var(--tinta-2); }
+  .case-arch { margin: 0; font-size: 14px; padding: 8px 10px; border-left: 3px solid var(--piscina); background: var(--azulejo); border-radius: 0 6px 6px 0; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .case-tag { font: 600 12px/1 var(--f-cond); padding: 3px 8px; border-radius: 5px; background: var(--azulejo); color: var(--funda); border: 1px solid var(--rejunte); }
+  .case-pe { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--rejunte-forte); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+  .case-repo-form { display: flex; gap: 6px; width: 100%; margin-top: 4px; }
+  .case-repo-form input {
+    flex: 1; font: inherit; font-size: 13.5px; padding: 6px 9px;
+    border: 1px solid var(--rejunte-forte); border-radius: 6px; background: var(--branco); color: var(--funda);
+  }
+
   /* ---------- Shark Academy (Kanban estilo Trello) ---------- */
   .shark-topo-bar { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .shark-tabs { display: inline-flex; background: var(--branco); border: 1px solid var(--rejunte-forte); border-radius: 9px; padding: 3px; gap: 3px; }
@@ -396,6 +445,8 @@
   @media (max-width: 1080px) {
     .painel { grid-template-columns: 1fr; }
     .labs-lista { grid-template-columns: 1fr; }
+    .pilares-grid { grid-template-columns: 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
   }
 
   /* ---------- celular: menu vira barra inferior ---------- */
@@ -446,13 +497,13 @@
 
 <div class="app">
   <aside class="lateral" aria-label="Menu">
-    <a class="marca" href="#/inicio"><span class="marca-boia" aria-hidden="true"></span>Rota ServiceNow</a>
+    <a class="marca" href="#/inicio"><span class="marca-boia" aria-hidden="true"></span>NowLab</a>
     <nav class="nav" aria-label="Páginas">
       <a href="#/inicio" data-pag="inicio">Início</a>
+      <a href="#/portfolio" data-pag="portfolio">Portfólio <span class="nav-n" id="n-cert"></span></a>
       <a href="#/rota" data-pag="rota">Rota <span class="nav-n" id="n-rota"></span></a>
       <a href="#/shark" data-pag="shark">Shark Academy <span class="nav-n" id="n-shark"></span></a>
       <a href="#/laboratorios" data-pag="laboratorios">Laboratórios <span class="nav-n" id="n-labs"></span></a>
-      <a href="#/certificados" data-pag="certificados">Certificados <span class="nav-n" id="n-cert"></span></a>
     </nav>
     <div class="lateral-grupo">
       <h2>Links</h2>
@@ -469,7 +520,7 @@
 
   <div class="conteudo">
     <div class="topo-movel">
-      <a class="marca" href="#/inicio"><span class="marca-boia" aria-hidden="true"></span>Rota ServiceNow</a>
+      <a class="marca" href="#/inicio"><span class="marca-boia" aria-hidden="true"></span>NowLab</a>
       <div class="sync" id="sync-movel"></div>
     </div>
 
@@ -496,6 +547,7 @@
         </div>
       </header>
       <div class="pagina-in">
+        <div class="pilares-grid" id="pilares-grid" aria-label="Prontidão por pilar estratégico"></div>
         <div class="painel">
           <section class="bloco" aria-labelledby="t-fazer">
             <div class="bloco-cab"><h2 id="t-fazer">Para fazer</h2><span class="nav-n" id="fazer-n"></span></div>
@@ -520,7 +572,7 @@
               <p style="margin-top:10px;font-size:14px;color:var(--tinta-2)" id="mini-pdi"></p>
             </section>
             <section class="bloco" aria-labelledby="t-mini-cert">
-              <div class="bloco-cab"><h2 id="t-mini-cert">Certificados</h2><a href="#/certificados">Ver</a></div>
+              <div class="bloco-cab"><h2 id="t-mini-cert">Portfólio &amp; Credenciais</h2><a href="#/portfolio">Ver</a></div>
               <p class="numero" id="mini-cert"></p>
               <p style="margin-top:6px;font-size:14px;color:var(--tinta-2)" id="mini-cert-ult"></p>
             </section>
@@ -609,18 +661,35 @@
       </div>
     </section>
 
-    <!-- ===== Certificados ===== -->
-    <section class="pagina" data-pagina="certificados" aria-labelledby="t-cert" hidden>
+    <!-- ===== Portfólio & Credenciais ===== -->
+    <section class="pagina" data-pagina="portfolio" aria-labelledby="t-cert" hidden>
       <header class="faixa">
         <div class="faixa-in">
-          <h1 id="t-cert">Certificados</h1>
+          <p class="data">ServiceNow Architecture · ITOM / AIOps · Fluxos com IA</p>
+          <h1 id="t-cert">Portfólio &amp; Credenciais</h1>
           <p class="sub" id="cert-sub"></p>
         </div>
       </header>
       <div class="pagina-in">
-        <div class="vitrine" id="vitrine"></div>
+        <section class="port-sec" aria-labelledby="t-cred-oficiais">
+          <div class="port-sec-cab">
+            <h2 id="t-cred-oficiais">Certificações Oficiais &amp; Credenciais</h2>
+            <p>Mainlines e Accreditations linkadas ao Credly, seguidas das micro-certificações técnicas do Now Learning.</p>
+          </div>
+          <div class="vitrine" id="vitrine"></div>
+          <div class="micro-faixa" id="micro-faixa"></div>
+        </section>
+
+        <section class="port-sec" aria-labelledby="t-cases">
+          <div class="port-sec-cab">
+            <h2 id="t-cases">Cases de Engenharia &amp; Arquitetura</h2>
+            <p>Entregas técnicas fora do básico (Incident/Catálogo), com validação ao vivo na PDI e link de código/Update Set.</p>
+          </div>
+          <div class="cases-grid" id="cases-grid"></div>
+        </section>
+
         <section class="proximas" aria-labelledby="t-prox">
-          <h2 id="t-prox">Próximas credenciais</h2>
+          <h2 id="t-prox">Próximas credenciais de alto valor</h2>
           <ol id="proximas"></ol>
         </section>
       </div>
@@ -687,8 +756,8 @@ const FASES = [
       { id: 'csa', sigla: 'CSA', lado: 'cred', tipo: 'Mainline', titulo: 'Certified System Administrator (CSA)', meta: '',
         porque: 'Base exigida para as certificações de implementação (CIS).',
         inicial: { done: true, at: '2026-07' } },
-      { id: 'mc-welcome', lado: 'cred', tipo: 'Micro-credential', titulo: 'Welcome to ServiceNow', meta: 'gratuito, rápido',
-        porque: 'Navegação na Next Experience e nas áreas principais da plataforma. Bom para começar a sequência.',
+      { id: 'mc-welcome', lado: 'cred', tipo: 'Micro-credential', titulo: 'Welcome to ServiceNow', meta: 'gratuito, rápido', ocultarVitrine: true,
+        porque: 'Navegação na Next Experience e nas áreas principais da plataforma. Fica no controle interno de estudo, fora da vitrine do portfólio.',
         link: 'https://learning.servicenow.com/lxp/en/servicenow-ai-platform/micro-certification-welcome-to-servicenow-zurich?id=learning_course_prev&course_id=93d2c32497b47290e7b47b70f053afc4&s=1&ssa=3',
         linkTexto: 'Abrir no ServiceNow University',
         credly: 'https://www.credly.com/org/servicenow-new/badge/micro-certification-welcome-to-servicenow' },
@@ -728,24 +797,8 @@ const FASES = [
     ],
   },
   {
-    id: 'itam', titulo: 'ITAM: hardware e software', quando: 'mar a jun/2027',
-    resumo: 'Ciclo de vida do ativo, modelos, contratos, normalização e conformidade de licenças.',
-    itens: [
-      { id: 'c-ham', lado: 'estudo', tipo: 'Curso', titulo: 'HAM Fundamentals On Demand', meta: '',
-        porque: 'Ciclo de vida de hardware, estoque, modelos e contratos.' },
-      { id: 's-ham', lado: 'estudo', tipo: 'Simulador', titulo: 'HAM Simulator', meta: 'on demand',
-        porque: 'Cenário prático de HAM numa instância só sua.' },
-      { id: 'cis-ham', sigla: 'CIS-HAM', lado: 'cred', tipo: 'Mainline', titulo: 'CIS-Hardware Asset Management', meta: 'exige CIS-DF',
-        porque: 'Valida a implementação de HAM.' },
-      { id: 'c-sam', lado: 'estudo', tipo: 'Curso', titulo: 'SAM Professional Fundamentals On Demand', meta: '',
-        porque: 'Normalização, reconciliação e posição de licenças.' },
-      { id: 'cis-sam', sigla: 'CIS-SAM', lado: 'cred', tipo: 'Mainline', titulo: 'CIS-Software Asset Management', meta: 'exige CIS-DF',
-        porque: 'Valida a implementação de SAM: licenciamento, reconciliação e conformidade.' },
-    ],
-  },
-  {
-    id: 'itom', titulo: 'ITOM Visibility', quando: 'jul a out/2027',
-    resumo: 'Discovery alimenta a CMDB. Service Mapping liga a infraestrutura aos serviços.',
+    id: 'itom', titulo: 'Infraestrutura Autônoma: ITOM Visibility', quando: 'mar a jun/2027',
+    resumo: 'Discovery alimenta a CMDB de forma contínua. Service Mapping liga a infraestrutura real aos serviços de negócio.',
     itens: [
       { id: 'c-disco', lado: 'estudo', tipo: 'Curso', titulo: 'Discovery Fundamentals On Demand', meta: '',
         porque: 'MID Server, credenciais, padrões e agendamentos de Discovery.' },
@@ -766,19 +819,37 @@ const FASES = [
     ],
   },
   {
-    id: 'depois', titulo: 'Próximas camadas', quando: 'a partir de nov/2027',
-    resumo: 'Só depois das fases anteriores. Escolha pelo que os seus projetos pedirem.',
+    id: 'depois', titulo: 'AIOps & IA Aplicada a Fluxos', quando: 'jul a out/2027',
+    resumo: 'Os problemas mais caros das empresas: correlação de eventos, detecção de anomalias e automação agêntica com Now Assist.',
     itens: [
       { id: 'c-em', lado: 'estudo', tipo: 'Curso', titulo: 'Event Management Fundamentals', meta: '',
-        porque: 'Eventos e alertas: a parte de saúde (ITOM Health).' },
+        porque: 'Eventos, correlação de alertas e resposta automatizada (ITOM Health / AIOps).' },
       { id: 'cis-em', sigla: 'CIS-EM', lado: 'cred', tipo: 'Mainline', titulo: 'CIS-Event Management', meta: '',
-        porque: 'Valida a implementação de Event Management.' },
+        porque: 'Valida a implementação de Event Management e base de AIOps.' },
       { id: 'mc-ih', lado: 'cred', tipo: 'Micro-credential', titulo: 'Integration Hub', meta: 'gratuito',
-        porque: 'Integrações e conectores, comuns em projetos de CMDB.' },
+        porque: 'Spokes, integrações bidirecionais e orquestração de fluxos entre sistemas.' },
+      { id: 'mc-now-assist', lado: 'cred', tipo: 'Micro-credential', titulo: 'Now Assist & Generative AI Essentials', meta: 'IA em fluxos',
+        porque: 'Base de IA generativa, skills e automação assistida aplicada a fluxos na plataforma.' },
       { id: 'acc-hla', lado: 'cred', tipo: 'Accreditation', titulo: 'Health Log Analytics for ITOM Delivery', meta: '',
-        porque: 'Detecção de anomalias a partir de logs.' },
+        porque: 'Detecção proativa de anomalias em logs antes do incidente impactar o cliente.' },
       { id: 'acc-na-itom', lado: 'cred', tipo: 'Accreditation', titulo: 'Now Assist and Agentic Workflow for ITOM Delivery', meta: '',
-        porque: 'IA generativa e agentes aplicados a ITOM.' },
+        porque: 'IA generativa e agentes autônomos aplicados a operações de TI.' },
+    ],
+  },
+  {
+    id: 'itam', titulo: 'Sob demanda: ITAM (HAM & SAM)', quando: 'conforme projetos',
+    resumo: 'Especialização complementar em ciclo de vida de hardware, contratos e conformidade de licenças quando demandado por clientes.',
+    itens: [
+      { id: 'c-ham', lado: 'estudo', tipo: 'Curso', titulo: 'HAM Fundamentals On Demand', meta: '',
+        porque: 'Ciclo de vida de hardware, estoque, modelos e contratos.' },
+      { id: 's-ham', lado: 'estudo', tipo: 'Simulador', titulo: 'HAM Simulator', meta: 'on demand',
+        porque: 'Cenário prático de HAM numa instância só sua.' },
+      { id: 'cis-ham', sigla: 'CIS-HAM', lado: 'cred', tipo: 'Mainline', titulo: 'CIS-Hardware Asset Management', meta: 'exige CIS-DF',
+        porque: 'Valida a implementação de HAM.' },
+      { id: 'c-sam', lado: 'estudo', tipo: 'Curso', titulo: 'SAM Professional Fundamentals On Demand', meta: '',
+        porque: 'Normalização, reconciliação e posição de licenças.' },
+      { id: 'cis-sam', sigla: 'CIS-SAM', lado: 'cred', tipo: 'Mainline', titulo: 'CIS-Software Asset Management', meta: 'exige CIS-DF',
+        porque: 'Valida a implementação de SAM: licenciamento, reconciliação e conformidade.' },
     ],
   },
 ];
@@ -910,6 +981,30 @@ const LABS = [
       'Compare com os CIs que você criou à mão no laboratório do IRE.',
     ],
     pronto: 'A execução "Rota - Rede local" gerou pelo menos um CI.' },
+
+  { id: 'lab-flow-exec', fase: 'depois', titulo: 'Execução auditada de Flow / Subflow',
+    objetivo: 'Comprovar execução real sem erro em sys_flow_context (além de só criar o fluxo).',
+    passos: [
+      'Garanta que o flow "Rota - CI sem responsável" (ou um Subflow começando com "Rota -") esteja publicado.',
+      'Dispare um teste real criando ou alterando um CI sem grupo responsável.',
+      'Confira em Process Automation > Flow Administration > Active/Today Executions se concluiu como Complete.',
+    ],
+    pronto: 'Existe pelo menos uma execução em sys_flow_context com nome "Rota -..." em estado COMPLETE.' },
+  { id: 'lab-acl-segura', fase: 'depois', titulo: 'Blindagem de tabela com ACL customizada',
+    objetivo: 'Aplicar segurança de dados em arquitetura de produto (trilha ACL da Shark Academy).',
+    passos: [
+      'Eleve o privilégio para security_admin na PDI.',
+      'Em System Security > Access Control (ACL), crie uma ACL ativa de write ou delete na tabela u_cmdb_ci_rota_appliance.',
+      'Restrinja a alteração a uma role específica (ex: itil ou custom role) e teste com impersonate.',
+    ],
+    pronto: 'Existe uma ACL ativa de write/delete para u_cmdb_ci_rota_appliance.' },
+  { id: 'lab-evento-aiops', fase: 'depois', titulo: 'Pipeline de Evento / Triagem AIOps',
+    objetivo: 'Estruturar ingestão e triagem automatizada de alertas (Event Rule ou Flow de triagem).',
+    passos: [
+      'Se Event Management estiver ativo na PDI: crie uma Event Rule ativa começando com "Rota -" em Event Management > Rules > Event Rules.',
+      'Alternativa sem plugin EM: crie um Flow/Subflow ativo chamado "Rota - Triagem AIOps" para classificar e correlacionar alertas.',
+    ],
+    pronto: 'Existe uma Event Rule ativa "Rota -..." ou o Flow ativo "Rota - Triagem AIOps".' },
 ];
 
 const REGRAS = {
@@ -924,7 +1019,50 @@ const CHAVE_PDI = 'rota-servicenow-pdi';
 const DOC_ROTA = 'principal';           /* roadmaps/principal: progresso público */
 const CAMINHO_API = '/api/1682697/rota_labs/status';  /* padrão da dev196598; o instalador mostra o caminho de outra PDI */
 const VERSAO_FIREBASE = '13.4.0';
-const PAGINAS = ['inicio', 'rota', 'shark', 'laboratorios', 'certificados'];
+const PAGINAS = ['inicio', 'portfolio', 'rota', 'shark', 'laboratorios'];
+
+/* ==========================================================================
+   Cases de Engenharia & Arquitetura (Portfólio Vivo)
+   Cada case pode vincular laboratórios da PDI para ganhar selo de verificação.
+   ========================================================================== */
+const CASES = [
+  {
+    id: 'case-cmdb-ire',
+    pilar: 'Dados & CSDM',
+    titulo: 'Governança de CMDB & Reconciliação via IRE',
+    problema: 'Empresas sofrem com CIs duplicados e sem dono, o que inviabiliza AIOps e automações confiáveis.',
+    arquitetura: 'Classe customizada u_cmdb_ci_rota_appliance + regra de identificação (cmdb_identifier) + validação de unicidade por serial e ownership obrigatório.',
+    tags: ['CMDB', 'IRE', 'Identificação', 'Governança'],
+    labs: ['lab-classe', 'lab-identificacao', 'lab-ire', 'lab-dono'],
+  },
+  {
+    id: 'case-csdm-servicos',
+    pilar: 'Dados & CSDM',
+    titulo: 'Modelagem CSDM: Business Application → Application Service',
+    problema: 'Times de operação não conseguem medir impacto de incidentes de infraestrutura nos serviços de negócio.',
+    arquitetura: 'Modelagem alinhada ao CSDM ligando cmdb_ci_business_app a cmdb_ci_service_auto via cmdb_rel_ci com visualização de dependência.',
+    tags: ['CSDM', 'Service Modeling', 'cmdb_rel_ci'],
+    labs: ['lab-csdm'],
+  },
+  {
+    id: 'case-flow-acl',
+    pilar: 'IA, Fluxos & Arquitetura',
+    titulo: 'Automação Auditada com Flow Designer, Subflows & ACLs',
+    problema: 'Automações frágeis sem controle de acesso ou sem observabilidade de execução geram risco em produção.',
+    arquitetura: 'Flow/Subflow com execução validada em sys_flow_context + proteção de tabela via ACL (sys_security_acl) + governança de dados.',
+    tags: ['Flow Designer', 'Subflows', 'ACL', 'Arquitetura'],
+    labs: ['lab-flow', 'lab-flow-exec', 'lab-acl-segura'],
+  },
+  {
+    id: 'case-itom-aiops',
+    pilar: 'Infraestrutura Autônoma · ITOM/AIOps',
+    titulo: 'Descoberta Contínua (MID Server + Discovery) & Pipeline AIOps',
+    problema: 'Inventário manual desatualizado e excesso de alertas sem correlação consomem horas de operação.',
+    arquitetura: 'MID Server validado + Discovery Schedule automatizado populando a CMDB + regra de correlação/triagem AIOps.',
+    tags: ['ITOM', 'Discovery', 'MID Server', 'AIOps'],
+    labs: ['lab-mid', 'lab-discovery', 'lab-ci-descoberto', 'lab-evento-aiops'],
+  },
+];
 
 /* ==========================================================================
    Shark Academy (Turma 1 — Aoop): 23 cursos oficiais com links do Padlet.
@@ -1008,6 +1146,7 @@ const estado = {
   itens: { ...itensIniciais(), ...((salvo && salvo.itens) || {}) },
   labs: (salvo && salvo.labs) || {},
   shark: (salvo && salvo.shark) || {},
+  cases: (salvo && salvo.cases) || {},
   pdi: (salvo && salvo.pdi) || {},
   log: (salvo && Array.isArray(salvo.log)) ? salvo.log : [],
 };
@@ -1273,11 +1412,53 @@ function desenharInicio(prox, proxLab, editar, nLabs, nShark, credsFeitas) {
   $('#hoje').textContent = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase());
   if (editar) {
     $('#t-inicio').textContent = `${saudacao}, ${cfg.apelido || cfg.dona}`;
-    $('#inicio-sub').textContent = 'ITAM, ITOM e CMDB pelo ServiceNow University. Curso primeiro, credencial depois, prática na PDI.';
+    $('#inicio-sub').textContent = 'Arquitetura ServiceNow, infraestrutura autônoma (ITOM/AIOps) e fluxos com IA — com validação ao vivo na PDI.';
   } else {
-    $('#t-inicio').textContent = 'Rota ServiceNow';
-    $('#inicio-sub').textContent = `Progresso de ${cfg.dona} em ITAM, ITOM e CMDB: cursos, laboratórios e certificações.`;
+    $('#t-inicio').textContent = 'NowLab · ServiceNow Architecture & AIOps';
+    $('#inicio-sub').textContent = `Portfólio e bancada técnica de ${cfg.dona}: CMDB/CSDM, ITOM/AIOps, fluxos com IA e laboratórios verificados na PDI.`;
   }
+
+  /* Radar de prontidão por pilar estratégico */
+  const pilaresDef = [
+    {
+      tag: 'Pilar 1 · Alicerce',
+      titulo: 'Dados, CMDB & CSDM',
+      ids: ['c-cmdb', 'mc-config-cmdb', 'mc-cmdb-health', 'c-csdm', 'l-csdm5', 'cis-df'],
+      labs: ['lab-classe', 'lab-identificacao', 'lab-ire', 'lab-dono', 'lab-csdm'],
+      sub: 'Base limpa para AIOps e IA confiável',
+    },
+    {
+      tag: 'Pilar 2 · Infra Autônoma',
+      titulo: 'ITOM Visibility & AIOps',
+      ids: ['c-disco', 'c-acc', 'acc-acc', 'cis-disco', 'c-sm', 'cis-sm', 'c-sgc', 'c-em', 'cis-em', 'acc-hla'],
+      labs: ['lab-mid', 'lab-discovery', 'lab-ci-descoberto', 'lab-evento-aiops'],
+      sub: 'Discovery, Service Mapping e Event Management',
+    },
+    {
+      tag: 'Pilar 3 · Produto & IA',
+      titulo: 'IA, Fluxos & Arquitetura',
+      ids: ['mc-flow', 'mc-aes', 'mc-ih', 'mc-now-assist', 'acc-na-itom'],
+      sharkIds: ['shark-03', 'shark-04', 'shark-05', 'shark-08', 'shark-09', 'shark-11', 'shark-12', 'shark-13', 'shark-14', 'shark-15', 'shark-16', 'shark-18', 'shark-19', 'shark-20', 'shark-21', 'shark-22', 'shark-23'],
+      labs: ['lab-flow', 'lab-flow-exec', 'lab-acl-segura'],
+      sub: 'Flow avançado, ACLs, Scripting e Now Assist',
+    },
+  ];
+  const pGrid = $('#pilares-grid');
+  pGrid.innerHTML = '';
+  pilaresDef.forEach(p => {
+    const tot = p.ids.length + (p.labs ? p.labs.length : 0) + (p.sharkIds ? p.sharkIds.length : 0);
+    const ok = p.ids.filter(id => feito(id)).length
+      + (p.labs ? p.labs.filter(id => labFeito(id)).length : 0)
+      + (p.sharkIds ? p.sharkIds.filter(id => sharkFeito(id)).length : 0);
+    const pct = tot ? Math.round((ok / tot) * 100) : 0;
+    pGrid.append(el('article', { class: 'pilar-card' },
+      el('span', { class: 'pilar-tag', text: p.tag }),
+      el('h3', { text: p.titulo }),
+      el('div', { class: 'pilar-pct' }, `${pct}% `, el('small', { text: `(${ok}/${tot} entregas)` })),
+      el('div', { class: 'pilar-bar', 'aria-hidden': 'true' }, el('span', { style: `width:${pct}%` })),
+      el('p', { class: 'pilar-sub', text: p.sub }),
+    ));
+  });
 
   const box = $('#proximo');
   box.innerHTML = '';
@@ -1520,27 +1701,102 @@ function desenharPdi(editar) {
 }
 
 function desenharCertificados(credsFeitas) {
-  $('#cert-sub').textContent = `Credenciais ServiceNow de ${cfg.dona}. ${credsFeitas.length === 1 ? '1 conquistada' : `${credsFeitas.length} conquistadas`} até agora.`;
+  const editar = podeEditar();
+  const visiveis = credsFeitas.filter(c => !c.ocultarVitrine);
+  const principais = visiveis.filter(c => c.tipo !== 'Micro-credential');
+  const micros = visiveis.filter(c => c.tipo === 'Micro-credential');
+
+  $('#cert-sub').textContent = `Credenciais oficiais e cases verificados na PDI de ${cfg.dona}. ${principais.length} certificação(ões) principal(is) e ${micros.length} micro-certificação(ões) técnica(s) exibidas.`;
+
   const box = $('#vitrine');
   box.innerHTML = '';
-  const ordenadas = credsFeitas.slice().sort((a, b) => String((estado.itens[b.id] || {}).at || '').localeCompare(String((estado.itens[a.id] || {}).at || '')));
-  if (!ordenadas.length) box.append(el('p', { class: 'vitrine-vazia', text: 'Nenhuma credencial marcada ainda. Elas aparecem aqui quando você conclui um item da coluna Credencial.' }));
+  const ordenadas = principais.slice().sort((a, b) => String((estado.itens[b.id] || {}).at || '').localeCompare(String((estado.itens[a.id] || {}).at || '')));
+  if (!ordenadas.length) box.append(el('p', { class: 'vitrine-vazia', text: 'Nenhuma certificação Mainline ou Accreditation marcada ainda.' }));
   ordenadas.forEach(c => {
     const d = estado.itens[c.id] || {};
-    const selo = c.sigla || ({ 'Micro-credential': 'Micro', 'Suite': 'Suite', 'Accreditation': 'Accred.' }[c.tipo] || c.tipo);
+    const selo = c.sigla || ({ 'Suite': 'Suite', 'Accreditation': 'Accred.' }[c.tipo] || c.tipo);
     const links = el('p', { class: 'medalha-links' });
-    if (d.badge) links.append(el('a', { href: d.badge, target: '_blank', rel: 'noopener', text: 'Ver o badge' }));
-    else if (c.credly) links.append(el('a', { href: c.credly, target: '_blank', rel: 'noopener', text: 'Badge oficial no Credly' }));
+    if (d.badge) links.append(el('a', { href: d.badge, target: '_blank', rel: 'noopener', text: 'Ver no Credly ↗' }));
+    else if (c.credly) links.append(el('a', { href: c.credly, target: '_blank', rel: 'noopener', text: 'Badge oficial no Credly ↗' }));
     box.append(el('article', { class: 'medalha', 'data-tipo': c.tipo },
       el('div', { class: 'medalha-selo', 'aria-hidden': 'true', text: selo }),
-      el('div', {}, el('h3', { text: c.titulo }), el('p', { text: `${c.tipo}${d.at ? `, ${fmtData(d.at)}` : ''}` })),
+      el('div', {}, el('h3', { text: c.titulo }), el('p', { text: `${c.tipo}${d.at ? ` · ${fmtData(d.at)}` : ''}` })),
       links,
     ));
   });
+
+  const microBox = $('#micro-faixa');
+  microBox.innerHTML = '';
+  if (micros.length) {
+    micros.forEach(c => {
+      const d = estado.itens[c.id] || {};
+      const href = d.badge || c.credly || c.link || UNIVERSITY;
+      microBox.append(el('div', { class: 'micro-pill' },
+        el('strong', { text: c.titulo }),
+        el('span', { text: d.at ? `Now Learning · ${fmtData(d.at)}` : 'Micro-credential' }),
+        el('a', { href, target: '_blank', rel: 'noopener', text: d.badge || c.credly ? 'Credly ↗' : 'Curso ↗' }),
+      ));
+    });
+  } else {
+    microBox.append(el('p', { style: 'margin:8px 0 0;font-size:14px;color:var(--tinta-2)', text: 'Micro-certificações técnicas relevantes (Flow Designer, App Engine Studio, CMDB Health, Integration Hub, Now Assist) aparecem automaticamente aqui quando concluídas.' }));
+  }
+
+  /* Cases de Engenharia & Arquitetura */
+  const casesBox = $('#cases-grid');
+  casesBox.innerHTML = '';
+  CASES.forEach(cs => {
+    const totalLabs = cs.labs.length;
+    const labsOk = cs.labs.filter(id => labFeito(id));
+    const verificado = totalLabs > 0 && labsOk.length === totalLabs;
+    const ultData = labsOk.map(id => (estado.labs[id] || {}).at).filter(Boolean).sort().pop();
+    const salvoCase = estado.cases[cs.id] || {};
+    const seloTxt = verificado
+      ? `✓ Verificado na PDI${ultData ? ` · ${fmtData(ultData)}` : ''}`
+      : `${labsOk.length}/${totalLabs} labs validados na PDI`;
+
+    const pe = el('div', { class: 'case-pe' },
+      el('span', { text: `Labs: ${labsOk.length}/${totalLabs}` }),
+      salvoCase.repo ? el('a', { href: salvoCase.repo, target: '_blank', rel: 'noopener', text: 'Ver Update Set / Repo ↗' }) : null,
+    );
+
+    if (editar) {
+      const inp = el('input', { type: 'url', placeholder: 'Cole link do GitHub / Update Set (https://...)', value: salvoCase.repo || '' });
+      const btn = el('button', { type: 'button', class: 'btn btn-peq', text: 'Salvar link' });
+      btn.addEventListener('click', () => salvarCaseRepo(cs.id, inp.value));
+      pe.append(el('div', { class: 'case-repo-form' }, inp, btn));
+    }
+
+    casesBox.append(el('article', { class: `case-card${verificado ? ' verificado' : ''}` },
+      el('div', { class: 'case-topo' },
+        el('span', { class: 'case-pilar', text: cs.pilar }),
+        el('span', { class: `case-selo${verificado ? ' ok' : ''}`, text: seloTxt }),
+      ),
+      el('h3', { text: cs.titulo }),
+      el('p', { class: 'case-desc', text: cs.problema }),
+      el('p', { class: 'case-arch', text: cs.arquitetura }),
+      el('div', { class: 'case-tags' }, cs.tags.map(t => el('span', { class: 'case-tag', text: t }))),
+      pe,
+    ));
+  });
+
   const ol = $('#proximas');
   ol.innerHTML = '';
-  CREDS.filter(c => !feito(c.id) && c.tipo !== 'Suite').slice(0, 6)
-    .forEach(c => ol.append(el('li', {}, el('strong', { text: c.titulo }), el('span', { text: `Fase ${c.faseN}` }))));
+  CREDS.filter(c => !feito(c.id) && c.tipo !== 'Suite' && !c.ocultarVitrine).slice(0, 6)
+    .forEach(c => ol.append(el('li', {}, el('strong', { text: c.titulo }), el('span', { text: `Fase ${c.faseN} · ${c.tipo}` }))));
+}
+
+async function salvarCaseRepo(caseId, valor) {
+  if (!podeEditar()) return;
+  const v = String(valor || '').trim();
+  if (v && !/^https:\/\/\S+$/i.test(v)) {
+    alert('Use um link começando com https://');
+    return;
+  }
+  const novo = { ...(estado.cases[caseId] || {}), repo: v || null };
+  estado.cases[caseId] = novo;
+  gravarLocal();
+  atualizar();
+  if (modo === 'dona') await salvarNuvem({ cases: { [caseId]: novo } }, null);
 }
 
 function textoAcao(ev) {
@@ -1599,6 +1855,7 @@ function desenharSync() {
 /* ---------- navegação entre páginas ---------- */
 function paginaAtual() {
   const p = (location.hash.match(/^#\/([a-z]+)/) || [])[1];
+  if (p === 'certificados') return 'portfolio';
   return PAGINAS.includes(p) ? p : 'inicio';
 }
 function mostrarPagina(rolar = true) {
@@ -1607,8 +1864,8 @@ function mostrarPagina(rolar = true) {
   document.querySelectorAll('.nav a').forEach(a => {
     if (a.dataset.pag === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  const nomes = { inicio: 'Início', rota: 'Rota', shark: 'Shark Academy', laboratorios: 'Laboratórios', certificados: 'Certificados' };
-  document.title = `${nomes[p]}: Rota ServiceNow`;
+  const nomes = { inicio: 'Início', portfolio: 'Portfólio', rota: 'Rota', shark: 'Shark Academy', laboratorios: 'Laboratórios' };
+  document.title = `${nomes[p]} · NowLab`;
   if (rolar) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => mostrarPagina());
@@ -1777,7 +2034,7 @@ function irPara(id) {
 }
 
 function baixarBackup() {
-  const dados = { geradoEm: new Date().toISOString(), itens: estado.itens, labs: estado.labs, shark: estado.shark, pdi: estado.pdi, historico: estado.log };
+  const dados = { geradoEm: new Date().toISOString(), itens: estado.itens, labs: estado.labs, shark: estado.shark, cases: estado.cases, pdi: estado.pdi, historico: estado.log };
   const url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
   const a = el('a', { href: url, download: `rota-servicenow-${hoje()}.json` });
   document.body.append(a);
@@ -1822,6 +2079,7 @@ function ligarDocumento() {
       estado.itens = { ...itensIniciais(), ...(d.itens || {}) };
       estado.labs = d.labs || {};
       estado.shark = d.shark || {};
+      estado.cases = d.cases || {};
       estado.pdi = { ...(d.pdi || {}), erro: estado.pdi.erro || null };
       gravarLocal();
     }
@@ -1844,9 +2102,10 @@ async function criarRota() {
   const itens = { ...itensIniciais(), ...((local && local.itens) || {}) };
   const labs = (local && local.labs) || {};
   const shark = (local && local.shark) || {};
+  const cases = (local && local.cases) || {};
   const pdi = (local && local.pdi) || {};
   delete pdi.erro;
-  await setDoc(fb.docRef, { donaUid: usuario.uid, itens, labs, shark, pdi, criadoEm: serverTimestamp(), atualizadoEm: serverTimestamp() });
+  await setDoc(fb.docRef, { donaUid: usuario.uid, itens, labs, shark, cases, pdi, criadoEm: serverTimestamp(), atualizadoEm: serverTimestamp() });
   await addDoc(fb.histRef, { item: '-', titulo: '', acao: 'importou', em: serverTimestamp() });
 }
 
