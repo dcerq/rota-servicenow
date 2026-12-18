@@ -13,7 +13,7 @@ Página: https://dcerq.github.io/rota-servicenow/
 
 | Arquivo | Para que serve |
 | --- | --- |
-| `index.html` | A página inteira. A lista de fases e itens fica no começo do `<script>`, no bloco `EDITE AQUI`. |
+| `index.html` | A página inteiraa. A lista de fases e itens fica no começo do `<script>`, no bloco `EDITE AQUI`. |
 | `firebase-config.js` | Configuração do app Web do Firebase. Enquanto tiver `COLE_AQUI`, a página salva só no navegador. |
 | `firestore.rules` | Cópia das regras de segurança publicadas no Firestore. Só você escreve; qualquer pessoa com o link pode ler o progresso. O endereço da PDI fica num documento só seu. |
 | `pdi/rota-labs-api.js` | Script da API Rota Labs, que fica na PDI e responde quais laboratórios foram feitos. |
